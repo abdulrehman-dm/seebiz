@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SeeBiz – Section Preview & Content Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =================== BASE =================== */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0efeb;
+  --white:#fff;
+  --ink:#111;
+  --muted:#666;
+  --border:#ddd;
+  --accent:#0060df;
+  --accent-light:#e8f0ff;
+  --green:#1a7a4a;
+  --green-light:#e6f5ed;
+  --orange:#c45c00;
+  --orange-light:#fff3e6;
+  --purple:#6435c9;
+  --purple-light:#f0ebff;
+  --red:#c0392b;
+  --red-light:#fdf0ef;
+  --img-fill:#d8d4cc;
+  --img-fill2:#c8c4bc;
+  --radius:10px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
+
+/* =================== HEADER =================== */
+.site-header{
+  background:var(--ink);color:#fff;
+  padding:20px 40px;display:flex;align-items:center;gap:16px;
+  position:sticky;top:0;z-index:200;
+  border-bottom:3px solid var(--accent);
+}
+.site-header .brand{font-size:11px;font-family:'JetBrains Mono',monospace;background:var(--accent);color:#fff;padding:3px 10px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase}
+.site-header h1{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.site-header .sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:#888;margin-left:auto}
+
+/* =================== NAV PILLS =================== */
+.nav-bar{background:#fff;border-bottom:1.5px solid var(--border);padding:10px 40px;display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:63px;z-index:199}
+.nav-pill{font-size:11px;font-family:'JetBrains Mono',monospace;padding:4px 12px;border-radius:20px;border:1.5px solid var(--border);color:var(--muted);cursor:pointer;text-decoration:none;transition:all .15s;white-space:nowrap}
+.nav-pill:hover,.nav-pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* =================== WRAPPER =================== */
+.wrapper{max-width:1080px;margin:0 auto;padding:36px 24px 80px}
+
+/* =================== SECTION BLOCK =================== */
+.section-block{background:var(--white);border:1.5px solid var(--border);border-radius:14px;margin-bottom:28px;overflow:hidden}
+.section-block:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+
+/* LABEL BAR */
+.sec-label-bar{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1.5px solid var(--border);background:#fafaf8}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:var(--muted);min-width:28px}
+.sec-id{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:2px 8px;border-radius:4px}
+.sec-name{font-size:15px;font-weight:700;letter-spacing:-.02em;flex:1}
+.type-badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.tb-text{background:var(--green-light);color:var(--green)}
+.tb-image{background:var(--purple-light);color:var(--purple)}
+.tb-mixed{background:var(--orange-light);color:var(--orange)}
+
+/* BODY */
+.sec-body{padding:0}
+
+/* =================== PREVIEW AREA =================== */
+.preview-label{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#fff;background:var(--ink);padding:6px 20px;display:flex;align-items:center;gap:8px}
+.preview-label span{background:rgba(255,255,255,.15);padding:2px 7px;border-radius:3px}
+.preview-wrap{background:#f5f4f1;border-bottom:1.5px solid var(--border);padding:24px}
+
+/* INFO AREA */
+.info-area{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid var(--border)}
+.info-col{padding:18px 20px;border-right:1.5px solid var(--border)}
+.info-col:last-child{border-right:none}
+.info-col h4{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px}
+.info-col ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.info-col ul li{font-size:13px;color:var(--ink);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.info-col ul li::before{content:'→';font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:11px;flex-shrink:0;margin-top:1px}
+
+/* IMAGE SPECS STRIP */
+.spec-strip{background:var(--red-light);border-top:1.5px solid #f5cece;padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.spec-pill{font-size:12px;font-family:'JetBrains Mono',monospace;background:#fff;border:1px solid #f5cece;border-radius:4px;padding:3px 10px;color:var(--red)}
+
+/* =================== PREVIEW COMPONENTS =================== */
+
+/* --- full-width text block --- */
+.p-fulltext{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:20px 24px}
+.p-heading{font-size:17px;font-weight:700;margin-bottom:12px;letter-spacing:-.02em}
+.p-body p{font-size:13.5px;color:#333;line-height:1.7;margin-bottom:8px}
+.p-body strong{font-weight:600;color:var(--ink)}
+.p-body ul{padding-left:18px;margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.p-body ul li{font-size:13.5px;color:#333;line-height:1.6}
+
+/* --- 3 column text --- */
+.p-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.p-3col-item{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:16px}
+.p-3col-item h3{font-size:13px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.p-3col-item p{font-size:12.5px;color:#444;line-height:1.6}
+.p-3col-item ul{padding-left:16px;margin-top:6px}
+.p-3col-item ul li{font-size:12.5px;color:#444;line-height:1.55}
+
+/* --- table --- */
+.p-table{background:#fff;border:1.5px solid var(--border);border-radius:8px;overflow:hidden}
+.p-table table{width:100%;border-collapse:collapse}
+.p-table th{background:#f5f4f1;font-size:12px;font-weight:600;text-align:left;padding:10px 14px;border-bottom:2px solid var(--border);color:var(--ink)}
+.p-table td{font-size:13px;padding:9px 14px;border-bottom:1px solid #eee;color:#333}
+.p-table tr:last-child td{border-bottom:none}
+.p-table tr:hover td{background:#fafaf8}
+
+/* --- side-by-side img + text --- */
+.p-side{display:flex;gap:16px;align-items:stretch}
+.p-side .side-img{flex:1;background:var(--img-fill);border-radius:8px;display:flex;align-items:center;justify-content:center;min-height:180px;color:#888;font-size:11px;font-family:'JetBrains Mono',monospace;text-align:center;padding:16px;flex-direction:column;gap:6px}
+.p-side .side-img svg{opacity:.4}
+.p-side .side-text{flex:1;background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:18px}
+.p-side .side-text h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.p-side .side-text p{font-size:13px;color:#444;line-height:1.65}
+.p-side .side-text ul{padding-left:16px;margin-top:8px}
+.p-side .side-text ul li{font-size:13px;color:#444;line-height:1.55}
+
+/* reversed */
+.p-side-rev{flex-direction:row-reverse}
+
+/* --- wide banner image --- */
+.p-wide-img{background:var(--img-fill);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:28px;flex-direction:column;gap:8px;color:#888;font-size:11px;font-family:'JetBrains Mono',monospace;text-align:center}
+.p-wide-img .dims{background:rgba(0,0,0,.1);padding:4px 12px;border-radius:4px;font-size:10px}
+
+/* --- gallery carousel (text + scrollable images) --- */
+.p-gallery{display:flex;gap:16px;align-items:flex-start}
+.p-gallery .g-text{flex:1;background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:16px}
+.p-gallery .g-text h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.p-gallery .g-text p{font-size:13px;color:#444;line-height:1.65}
+.p-gallery .g-imgs{flex:1;display:flex;gap:8px;overflow:hidden}
+.g-img-thumb{background:var(--img-fill);border-radius:7px;flex:1;min-height:150px;display:flex;align-items:center;justify-content:center;font-size:10px;font-family:'JetBrains Mono',monospace;color:#888;text-align:center;padding:8px;flex-direction:column;gap:4px}
+
+/* text top, gallery bottom */
+.p-text-gallery{display:flex;flex-direction:column;gap:12px}
+.p-text-gallery .tg-text{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:16px}
+.p-text-gallery .tg-text h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.p-text-gallery .tg-text p{font-size:13px;color:#444;line-height:1.65}
+.p-text-gallery .tg-imgs{display:flex;gap:8px}
+
+/* --- image top + text bottom --- */
+.p-img-text-v{display:flex;flex-direction:column;gap:12px}
+
+/* --- large slider --- */
+.p-slider{background:var(--img-fill);border-radius:8px;position:relative;overflow:hidden;min-height:200px;display:flex;align-items:center;justify-content:center}
+.p-slider .slide-content{text-align:center;color:#666;font-family:'JetBrains Mono',monospace;font-size:12px}
+.p-slider .slide-content .big{font-size:20px;font-weight:700;color:#888;display:block;margin-bottom:8px}
+.p-slider .slide-nav{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.p-slider .dot{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.25)}
+.p-slider .dot.act{background:rgba(0,0,0,.6)}
+.p-slider .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.7);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.p-slider .arr-l{left:12px}
+.p-slider .arr-r{right:12px}
+.p-slider .dims-badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.4);color:#fff;font-size:10px;font-family:'JetBrains Mono',monospace;padding:3px 8px;border-radius:4px}
+
+/* --- 3 col banners --- */
+.p-3banners{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.p-banner-col{background:var(--img-fill);border-radius:8px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#888;font-size:11px;font-family:'JetBrains Mono',monospace;text-align:center;padding:12px}
+.p-banner-col .dims-tag{background:rgba(0,0,0,.1);padding:3px 8px;border-radius:3px;font-size:10px}
+.cta-bar{display:flex;gap:10px;margin-top:14px;justify-content:center}
+.cta-btn{padding:8px 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;border:none}
+.cta-msg{background:var(--accent);color:#fff}
+.cta-call{background:#fff;color:var(--ink);border:1.5px solid var(--border)}
+
+/* --- section heading bar in preview --- */
+.p-sec-heading{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+
+/* =================== SINGLE-COL INFO =================== */
+.info-single{padding:18px 20px;border-top:1.5px solid var(--border)}
+.info-single h4{font-family:'JetBrains Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.info-single p{font-size:13px;color:#444;line-height:1.65}
+
+/* =================== PAGE LABEL =================== */
+.page-label{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:0 0 16px;display:flex;align-items:center;gap:10px}
+.page-label::after{content:'';flex:1;height:1.5px;background:var(--border)}
+
+footer{text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#aaa;padding:20px 0;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">SeeBiz</div>
+  <h1>Product Listing — Section Preview &amp; Content Guide</h1>
+  <div class="sub">12 Sections · Source Code Order</div>
+</header>
+
+<nav class="nav-bar">
+  <a class="nav-pill" href="#s1">1· Paragraph</a>
+  <a class="nav-pill" href="#s2">2· 3-Col Text</a>
+  <a class="nav-pill" href="#s3">3· Table &amp; Rows</a>
+  <a class="nav-pill" href="#s4">4· Img Left / Text Right</a>
+  <a class="nav-pill" href="#s5">5· Img Right / Text Left</a>
+  <a class="nav-pill" href="#s6">6· Text Top / Imgs Below</a>
+  <a class="nav-pill" href="#s7">7· Imgs Top / Text Below</a>
+  <a class="nav-pill" href="#s8">8· Wide Banner + Text</a>
+  <a class="nav-pill" href="#s9">9· Text Left + Gallery Right</a>
+  <a class="nav-pill" href="#s10">10· Text Top + Gallery Bottom</a>
+  <a class="nav-pill" href="#s11">11· Large Slider</a>
+  <a class="nav-pill" href="#s12">12· 3-Col Banners</a>
+</nav>
+
+<div class="wrapper">
+
+<div class="page-label">Sections in exact source code order</div>
+
+<!-- ============================================================
+     SECTION 1 — section-paragraph
+============================================================ -->
+<div class="section-block" id="s1">
+  <div class="sec-label-bar">
+    <span class="sec-num">01</span>
+    <span class="sec-id">section-paragraph</span>
+    <span class="sec-name">Paragraph (Full-Width Rich Text)</span>
+    <span class="type-badge tb-text">Text</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">📄 <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-fulltext">
+        <div class="p-heading">About This Product</div>
+        <div class="p-body">
+          <p>Meet your new favorite stress companion — the <strong>Soft Dumpling Squishy Toy</strong>! Made from premium <strong>TPR (Thermoplastic Rubber)</strong>, this adorable set of 5 steamed bun squishies is slow-rising, super soft, and endlessly satisfying to squeeze.</p>
+          <p>Each pack includes all 5 colors: <strong>green, purple, pink, blue, and red</strong> — arranged in a charming bamboo-style steamer basket. At just <strong>10 × 10 × 5 cm</strong>, they're compact enough to sit on your desk, slip into your bag, or display on a shelf.</p>
+          <p><strong>Key Features:</strong></p>
+          <ul>
+            <li>Premium TPR material — non-toxic, BPA-free, skin-safe</li>
+            <li>Slow-rise squeeze action for satisfying stress relief</li>
+            <li>5 vibrant colors in one complete set</li>
+            <li>Perfect for ages 6+ — adults love them too</li>
+            <li>Comes ready-to-gift in a steamer basket packaging</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Main product description — the first and most important text block</li>
+          <li>Google indexes this content for SEO — the longer and richer, the better</li>
+          <li>Buyers read this to understand what they're actually buying</li>
+          <li>Supports Bold, Italic, Bullet Lists, Numbered Lists, and Tables</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>Product overview — what it is, what it does, who it's for</li>
+          <li>Key features listed as bullet points</li>
+          <li>Material, size, color, and usage information</li>
+          <li>Any care or safety instructions</li>
+          <li>Minimum 150–250 words recommended for SEO</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 2 — section-3-column-text
+============================================================ -->
+<div class="section-block" id="s2">
+  <div class="sec-label-bar">
+    <span class="sec-num">02</span>
+    <span class="sec-id">section-3-column-text</span>
+    <span class="sec-name">3-Column Text</span>
+    <span class="type-badge tb-text">Text</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">📄 <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-sec-heading">Why You'll Love It</div>
+      <div class="p-3col">
+        <div class="p-3col-item">
+          <h3>🧸 Super Soft Material</h3>
+          <p>Made from premium TPR rubber that is smooth, non-toxic, and skin-safe. Squeeze it, stretch it — it returns to its original shape every single time.</p>
+        </div>
+        <div class="p-3col-item">
+          <h3>😌 Real Stress Relief</h3>
+          <p>The slow-rise squeeze action keeps fidgety hands busy and has been linked to reduced anxiety. Loved by therapists, teachers, and office workers everywhere.</p>
+        </div>
+        <div class="p-3col-item">
+          <h3>🎁 Ready to Gift</h3>
+          <p>Comes as a complete 5-color set in a charming bamboo steamer basket. No extra packaging needed — hand it over as-is for any occasion.</p>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Presents 3 equal-weight ideas side by side — visually balanced</li>
+          <li>Buyers scan this quickly — best for "Why Buy" content</li>
+          <li>Breaks long text into digestible chunks</li>
+          <li>Each column has its own rich text editor — independent content</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>"Why Choose This Product" — 3 key selling reasons</li>
+          <li>3 main features, each explained in 30–50 words</li>
+          <li>Target buyer segments (e.g. Kids / Adults / Offices)</li>
+          <li>Use cases: Home / Office / School</li>
+          <li>Each column should have a short bold heading + 2–3 lines of text</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 3 — section-columns (Table & Rows)
+============================================================ -->
+<div class="section-block" id="s3">
+  <div class="sec-label-bar">
+    <span class="sec-num">03</span>
+    <span class="sec-id">section-columns</span>
+    <span class="sec-name">Table &amp; Rows (Specifications)</span>
+    <span class="type-badge tb-text">Text</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">📄 <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-sec-heading">Product Specifications</div>
+      <div class="p-table">
+        <table>
+          <tr><th>Attribute</th><th>Details</th></tr>
+          <tr><td>Material</td><td>TPR (Thermoplastic Rubber) — Non-toxic, BPA-Free</td></tr>
+          <tr><td>Dimensions</td><td>10 cm × 10 cm × 5 cm (per piece)</td></tr>
+          <tr><td>Available Colors</td><td>Green, Purple, Pink, Blue, Red (5-color set)</td></tr>
+          <tr><td>Age Range</td><td>6+ years</td></tr>
+          <tr><td>Lot Size</td><td>6 Pieces per lot</td></tr>
+          <tr><td>Minimum Order</td><td>36 Pieces</td></tr>
+          <tr><td>Unit Price</td><td>$9.99 per piece</td></tr>
+          <tr><td>Packaging</td><td>Bamboo-style steamer basket (included)</td></tr>
+          <tr><td>Country of Origin</td><td>China</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Wholesale buyers and procurement teams need exact specs before ordering</li>
+          <li>Tables are scannable — buyers find info in seconds</li>
+          <li>Reduces back-and-forth questions from buyers</li>
+          <li>Also good for size charts, pricing tiers, compliance/certification data</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>Material, dimensions, weight, colors — the technical facts</li>
+          <li>MOQ (minimum order quantity) and lot size</li>
+          <li>Certifications (CE, RoHS, FDA, etc.)</li>
+          <li>Size chart (if product has multiple sizes)</li>
+          <li>Wholesale pricing tiers (1 pc / 10 pcs / 100 pcs)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 4 — section-left-paragraph (Image Left, Text Right)
+============================================================ -->
+<div class="section-block" id="s4">
+  <div class="sec-label-bar">
+    <span class="sec-num">04</span>
+    <span class="sec-id">section-left-paragraph</span>
+    <span class="sec-name">Image Left + Text Right</span>
+    <span class="type-badge tb-mixed">Mixed</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">🖼️ <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-sec-heading">Feel-Good Stress Relief</div>
+      <div class="p-side">
+        <div class="side-img">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          Product Image<br>
+          <span style="font-size:10px;color:#aaa">311 × 387 px</span>
+        </div>
+        <div class="side-text">
+          <h3>Squeeze Away the Stress</h3>
+          <p>The slow-rise squeeze action gives your hands something satisfying to do while your mind takes a break. Unlike hard stress balls, the soft TPR material conforms to your grip for a more natural, therapeutic feel.</p>
+          <ul>
+            <li>Non-toxic TPR — safe for all skin types</li>
+            <li>Slow-rise texture for satisfying sensory feedback</li>
+            <li>Lightweight — take it anywhere</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Image on left draws the eye first, then the text explains it</li>
+          <li>Works great for feature highlight blocks</li>
+          <li>More engaging than a paragraph alone</li>
+          <li>Can include CTA buttons (Send message / Call vendor)</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>A close-up product photo on the left (311 × 387 px)</li>
+          <li>Feature title + 2–3 sentence explanation on the right</li>
+          <li>Use for: material close-up, texture shot, color variant</li>
+          <li>Keep text to 60–80 words max for balance</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <span class="spec-pill">Image: 311px × 387px</span>
+      <span class="spec-pill">Format: JPG / PNG</span>
+      <span class="spec-pill">Max size: 5MB</span>
+      <span class="spec-pill">Optional CTA: Send message / Call vendor</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 5 — section-right-paragraph (Image Right, Text Left)
+============================================================ -->
+<div class="section-block" id="s5">
+  <div class="sec-label-bar">
+    <span class="sec-num">05</span>
+    <span class="sec-id">section-right-paragraph</span>
+    <span class="sec-name">Text Left + Image Right</span>
+    <span class="type-badge tb-mixed">Mixed</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">🖼️ <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-sec-heading">Comes Complete — Steamer Included</div>
+      <div class="p-side p-side-rev">
+        <div class="side-img">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          Product Image<br>
+          <span style="font-size:10px;color:#aaa">311 × 387 px</span>
+        </div>
+        <div class="side-text">
+          <h3>Everything in the Box</h3>
+          <p>Every order includes all 5 dumpling squishies plus the bamboo-style steamer basket. The basket keeps them organized, makes them giftable straight out of the bag, and adds to the playful presentation.</p>
+          <ul>
+            <li>5 squishy dumplings — one in each color</li>
+            <li>Steamer basket included — no extra packaging needed</li>
+            <li>Great as a gift — ready to hand over as-is</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Mirror of Section 4 — image on right creates visual rhythm when used alternately</li>
+          <li>Alternating left/right layouts make the page feel editorial and dynamic</li>
+          <li>Use after Section 4 for a second feature block to keep things visually varied</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>Same as Section 4 — feature photo + explanation text</li>
+          <li>Use for: packaging shot, "what's in the box", lifestyle shot</li>
+          <li>Alternate with Section 4 to build a "feature staircase" down the page</li>
+          <li>Text is on the left side here — start with the key benefit</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <span class="spec-pill">Image: 311px × 387px</span>
+      <span class="spec-pill">Format: JPG / PNG</span>
+      <span class="spec-pill">Max size: 5MB</span>
+      <span class="spec-pill">Optional CTA: Send message / Call vendor</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 6 — section-top-paragraph (Text Top + Image Gallery Below)
+============================================================ -->
+<div class="section-block" id="s6">
+  <div class="sec-label-bar">
+    <span class="sec-num">06</span>
+    <span class="sec-id">section-top-paragraph</span>
+    <span class="sec-name">Text Top + Image Gallery Below</span>
+    <span class="type-badge tb-mixed">Mixed</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">🖼️ <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-text-gallery">
+        <div class="tg-text">
+          <h3>Available in 5 Vibrant Colors</h3>
+          <p>Each squishy dumpling comes in its own unique shade — green, purple, pink, blue, and red. Collect the full set or order by color. All 5 are included in every standard lot order.</p>
+        </div>
+        <div class="tg-imgs">
+          <div class="g-img-thumb" style="background:#c8e6c9">🟢<br><span>Green</span><br><span style="font-size:9px;color:#aaa">311×387px</span></div>
+          <div class="g-img-thumb" style="background:#e1bee7">🟣<br><span>Purple</span></div>
+          <div class="g-img-thumb" style="background:#f8bbd0">🩷<br><span>Pink</span></div>
+          <div class="g-img-thumb" style="background:#bbdefb">🔵<br><span>Blue</span></div>
+          <div class="g-img-thumb" style="background:#ffcdd2">🔴<br><span>Red</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Text sets context first, then images visually support it below</li>
+          <li>Perfect for showing product variants with an explanation</li>
+          <li>The gallery is scrollable — can show many images without clutter</li>
+          <li>Optional CTA buttons below the gallery</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>Top text: 40–70 word explanation or heading block</li>
+          <li>Bottom gallery: color variants, usage shots, detail photos</li>
+          <li>Use for: "Available Colors," "Different Sizes," "Use Cases"</li>
+          <li>Each gallery image: 311 × 387 px, JPG/PNG, max 5MB</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <span class="spec-pill">Gallery images: 311px × 387px</span>
+      <span class="spec-pill">Format: JPG / PNG</span>
+      <span class="spec-pill">Max size: 5MB each</span>
+      <span class="spec-pill">Multiple images supported</span>
+      <span class="spec-pill">Optional CTA</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 7 — section-bottom-paragraph (Image Gallery Top + Text Below)
+============================================================ -->
+<div class="section-block" id="s7">
+  <div class="sec-label-bar">
+    <span class="sec-num">07</span>
+    <span class="sec-id">section-bottom-paragraph</span>
+    <span class="sec-name">Image Gallery Top + Text Below</span>
+    <span class="type-badge tb-mixed">Mixed</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">🖼️ <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-text-gallery">
+        <div class="tg-imgs">
+          <div class="g-img-thumb">📸<br><span>Lifestyle 1</span><br><span style="font-size:9px;color:#aaa">311×387px</span></div>
+          <div class="g-img-thumb">📸<br><span>Lifestyle 2</span></div>
+          <div class="g-img-thumb">📸<br><span>Detail Shot</span></div>
+        </div>
+        <div class="tg-text">
+          <h3>Perfect for Every Desk</h3>
+          <p>From busy offices to cozy home setups, these squishies fit right in. Keep one at your workstation for those high-pressure moments, or spread the set across your shelf for a colorful display.</p>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Reverse of Section 6 — images lead, text follows as a caption/explanation</li>
+          <li>Visual-first layout — grabs attention before the buyer reads anything</li>
+          <li>Good for lifestyle photos where the image tells most of the story</li>
+          <li>Optional CTA buttons below text</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>Top gallery: lifestyle shots, in-use photos, environment shots</li>
+          <li>Bottom text: caption or "the story behind the image" explanation</li>
+          <li>Use for: product in action, gifting scenarios, packaging reveal</li>
+          <li>Gallery images: 311 × 387 px each</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <span class="spec-pill">Gallery images: 311px × 387px</span>
+      <span class="spec-pill">Format: JPG / PNG</span>
+      <span class="spec-pill">Max size: 5MB each</span>
+      <span class="spec-pill">Optional CTA</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 8 — section-top-image-bottom-text (Wide Banner + Text Below)
+============================================================ -->
+<div class="section-block" id="s8">
+  <div class="sec-label-bar">
+    <span class="sec-num">08</span>
+    <span class="sec-id">section-top-image-bottom-text</span>
+    <span class="sec-name">Wide Banner Image Top + Text Below</span>
+    <span class="type-badge tb-mixed">Mixed</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">🖼️ <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-img-text-v">
+        <div class="p-wide-img" style="min-height:120px;background:linear-gradient(135deg,#d8d4cc,#c0bbb0)">
+          <span style="font-size:22px;font-weight:700;color:#888">Hero Lifestyle Banner</span>
+          <span class="dims">Min 1404px wide · Max 261px tall · under 5MB</span>
+        </div>
+        <div class="p-fulltext" style="padding:16px 20px">
+          <div class="p-heading" style="font-size:15px;margin-bottom:8px">Wholesale Made Simple</div>
+          <div class="p-body">
+            <p>Order in lots of 6, with a minimum of 36 pieces. Ideal for toy retailers, gift shops, party supply stores, and online resellers. Competitive pricing at <strong>$9.99/piece</strong> with bulk discount available on request.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Wide landscape banner creates a bold visual break in the page</li>
+          <li>Like a billboard — gets attention immediately</li>
+          <li>Text below explains or expands on what the image shows</li>
+          <li>Good for promotional messaging combined with detail text</li>
+          <li>Has CTA option (Send message / Call vendor)</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>Top image: wide lifestyle banner or infographic (1404 × 261 px)</li>
+          <li>Bottom text: wholesale details, shipping info, brand story</li>
+          <li>Image should have key message embedded (text overlay or clean visual)</li>
+          <li>Text block: 60–100 words max to complement the image above</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <span class="spec-pill">Image: Min 1404px wide</span>
+      <span class="spec-pill">Max height: 261px</span>
+      <span class="spec-pill">Format: JPG / PNG</span>
+      <span class="spec-pill">Max size: 5MB</span>
+      <span class="spec-pill">Optional CTA</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 9 — section-left-text-right-images
+============================================================ -->
+<div class="section-block" id="s9">
+  <div class="sec-label-bar">
+    <span class="sec-num">09</span>
+    <span class="sec-id">section-left-text-right-images</span>
+    <span class="sec-name">Text Left + Image Gallery Right</span>
+    <span class="type-badge tb-mixed">Mixed</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">🖼️ <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-sec-heading">Trusted by Retailers Across the Region</div>
+      <div class="p-gallery">
+        <div class="g-text">
+          <h3>Bulk Order Friendly</h3>
+          <p>Designed for wholesale buyers. Minimum order of 36 pieces means you get enough stock to test the market without overcommitting. Reorder in multiples of 6 at any time.</p>
+          <ul style="padding-left:16px;margin-top:8px">
+            <li style="font-size:13px;color:#444;line-height:1.5">Flexible MOQ — starts at 36 pcs</li>
+            <li style="font-size:13px;color:#444;line-height:1.5">Ships ready-to-retail in steamer packaging</li>
+            <li style="font-size:13px;color:#444;line-height:1.5">Fast dispatch from Pakistan</li>
+          </ul>
+        </div>
+        <div class="g-imgs">
+          <div class="g-img-thumb">📦<br><span>Bulk packaging</span><br><span style="font-size:9px;color:#aaa">311×387px</span></div>
+          <div class="g-img-thumb">🏪<br><span>Retail display</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Text appears first (left) — important for key messages you want read first</li>
+          <li>Gallery on the right provides visual proof of what the text describes</li>
+          <li>Great for trust-building content alongside supporting images</li>
+          <li>Gallery images are scrollable — multiple images fit in one section</li>
+          <li>Has CTA option (Send message / Call vendor)</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>Left text: feature explanation, bulk order info, vendor trust statement</li>
+          <li>Right gallery: packaging photos, dispatch photos, retail display shots</li>
+          <li>Use for: "Why Order From Us," quality assurance, certification showcase</li>
+          <li>Each gallery image: 311 × 387 px</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <span class="spec-pill">Gallery images: 311px × 387px</span>
+      <span class="spec-pill">Format: JPG / PNG</span>
+      <span class="spec-pill">Max size: 5MB each</span>
+      <span class="spec-pill">Multiple images supported</span>
+      <span class="spec-pill">Optional CTA</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 10 — section-top-text-bottom-images
+============================================================ -->
+<div class="section-block" id="s10">
+  <div class="sec-label-bar">
+    <span class="sec-num">10</span>
+    <span class="sec-id">section-top-text-bottom-images</span>
+    <span class="sec-name">Text Top + Image Gallery Below (Full Width)</span>
+    <span class="type-badge tb-mixed">Mixed</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">🖼️ <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-sec-heading">Product in Real Life</div>
+      <div class="p-text-gallery">
+        <div class="tg-text" style="width:100%">
+          <h3>More Than Just a Toy</h3>
+          <p>Whether you're squeezing through a long meeting, giving a child something to fidget with, or just looking for a colorful desk accessory — these dumplings deliver. See them in action below.</p>
+        </div>
+        <div class="tg-imgs" style="gap:10px">
+          <div class="g-img-thumb">🖥️<br><span>On desk</span><br><span style="font-size:9px;color:#aaa">311×387px</span></div>
+          <div class="g-img-thumb">👶<br><span>Kids use</span></div>
+          <div class="g-img-thumb">🤲<br><span>In hands</span></div>
+          <div class="g-img-thumb">🎁<br><span>Gift wrap</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Full-width layout — text spans the whole top, gallery fills the bottom</li>
+          <li>More impactful than the side-by-side versions for large galleries</li>
+          <li>Text introduces the context, gallery shows the visual proof</li>
+          <li>Works well as a "lifestyle" showcase section mid-page</li>
+          <li>Has CTA option (Send message / Call vendor)</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Content Goes Here</h4>
+        <ul>
+          <li>Top text: 40–80 words — an intro or scenario description</li>
+          <li>Bottom gallery: multiple lifestyle / in-use photos</li>
+          <li>Best position: mid-to-lower page after specs — re-engages the buyer visually</li>
+          <li>Each gallery image: 311 × 387 px, multiple images supported</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <span class="spec-pill">Gallery images: 311px × 387px</span>
+      <span class="spec-pill">Format: JPG / PNG</span>
+      <span class="spec-pill">Max size: 5MB each</span>
+      <span class="spec-pill">Multiple images supported</span>
+      <span class="spec-pill">Optional CTA</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 11 — section-large-image-slider
+============================================================ -->
+<div class="section-block" id="s11">
+  <div class="sec-label-bar">
+    <span class="sec-num">11</span>
+    <span class="sec-id">section-large-image-slider</span>
+    <span class="sec-name">Large Image Slider (Hero Carousel)</span>
+    <span class="type-badge tb-image">Image</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">🖼️ <span>PREVIEW — How it looks with content (5 slides)</span></div>
+    <div class="preview-wrap">
+      <div class="p-slider" style="min-height:220px">
+        <button class="arrow arr-l">‹</button>
+        <div class="slide-content">
+          <span class="big">Wide Hero Banner — Slide 1 / 5</span>
+          <span style="font-size:12px;color:#999">e.g. "Squeeze the Stress Away" — All 5 colors on pastel background</span>
+          <div style="margin-top:10px;font-size:11px;color:#aaa">Min 1358px wide · Max 668px tall · JPG or PNG · under 5MB</div>
+        </div>
+        <button class="arrow arr-r">›</button>
+        <div class="dims-badge">1358 × 668 px max</div>
+        <div class="slide-nav">
+          <div class="dot act"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>The most prominent image section — largest display on the page</li>
+          <li>Works like Amazon A+ content hero banners — brand-level presentation</li>
+          <li>5-slide carousel allows telling a complete visual story</li>
+          <li>Wide landscape format = maximum visual impact</li>
+          <li>You can embed text, icons, and callouts directly onto the images</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What 5 Slides to Create</h4>
+        <ul>
+          <li>Slide 1: Hero lifestyle — product in aspirational setting, bold tagline</li>
+          <li>Slide 2: All color variants in one wide shot — "5 Colors, 1 Set"</li>
+          <li>Slide 3: Feature infographic — icons + text overlay on product image</li>
+          <li>Slide 4: In-use close-up — hands squeezing, desk placement shot</li>
+          <li>Slide 5: Trust slide — packaging, certifications, "Ships from [location]"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <span class="spec-pill">Min width: 1358px</span>
+      <span class="spec-pill">Max height: 668px</span>
+      <span class="spec-pill">Up to 5 slides</span>
+      <span class="spec-pill">Format: JPG / PNG</span>
+      <span class="spec-pill">Max size: 5MB per slide</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 12 — section-3-column-banners
+============================================================ -->
+<div class="section-block" id="s12">
+  <div class="sec-label-bar">
+    <span class="sec-num">12</span>
+    <span class="sec-id">section-3-column-banners</span>
+    <span class="sec-name">3-Column Image Banners</span>
+    <span class="type-badge tb-image">Image</span>
+  </div>
+  <div class="sec-body">
+    <div class="preview-label">🖼️ <span>PREVIEW — How it looks with content</span></div>
+    <div class="preview-wrap">
+      <div class="p-sec-heading">Explore the Collection</div>
+      <div class="p-3banners">
+        <div class="p-banner-col" style="background:linear-gradient(160deg,#c8e6c9,#a5d6a7)">
+          <span style="font-size:28px">🥟</span>
+          <span style="font-weight:600;color:#2e7d32">All 5 Colors</span>
+          <span style="font-size:12px;color:#388e3c;text-align:center">Green · Purple<br>Pink · Blue · Red</span>
+          <span class="dims-tag">Max 436px wide · Min 550px tall</span>
+        </div>
+        <div class="p-banner-col" style="background:linear-gradient(160deg,#f3e5f5,#e1bee7)">
+          <span style="font-size:28px">🧸</span>
+          <span style="font-weight:600;color:#6a1b9a">Premium TPR</span>
+          <span style="font-size:12px;color:#7b1fa2;text-align:center">Non-toxic · BPA-free<br>Slow-rise softness</span>
+          <span class="dims-tag">Max 436px wide · Min 550px tall</span>
+        </div>
+        <div class="p-banner-col" style="background:linear-gradient(160deg,#fff3e0,#ffe0b2)">
+          <span style="font-size:28px">🎁</span>
+          <span style="font-weight:600;color:#e65100">Ready to Gift</span>
+          <span style="font-size:12px;color:#f57c00;text-align:center">Steamer basket<br>included in every lot</span>
+          <span class="dims-tag">Max 436px wide · Min 550px tall</span>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <button class="cta-btn cta-msg">✉ Send Message</button>
+        <button class="cta-btn cta-call">📞 Call Vendor</button>
+      </div>
+    </div>
+    <div class="info-area">
+      <div class="info-col">
+        <h4>Why Use This Section</h4>
+        <ul>
+          <li>Three vertical banners side by side — visually striking layout</li>
+          <li>Best for a visual re-engagement moment mid or end of page</li>
+          <li>CTA buttons (Send message / Call vendor) go directly below — perfect close</li>
+          <li>No text editor — purely image-based, clean and impactful</li>
+          <li>Also has Single Image Banner and 4-Column Banner layout options</li>
+        </ul>
+      </div>
+      <div class="info-col">
+        <h4>What Images to Create (3 Banners)</h4>
+        <ul>
+          <li>Banner 1: All 5 color variants fanned out or in the steamer basket</li>
+          <li>Banner 2: Lifestyle shot — product on a desk or in someone's hand</li>
+          <li>Banner 3: Material/texture close-up with "Soft TPR" text overlay</li>
+          <li>Keep all 3 on consistent background tone for a cohesive look</li>
+          <li>Vertical portrait orientation — taller than wide</li>
+        </ul>
+      </div>
+    </div>
+    <div class="spec-strip">
+      <span class="spec-pill">Each image: Max 436px wide</span>
+      <span class="spec-pill">Min height: 550px</span>
+      <span class="spec-pill">Format: JPG / PNG</span>
+      <span class="spec-pill">Max size: 5MB each</span>
+      <span class="spec-pill">CTA: Send message / Call vendor (optional)</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrapper -->
+<footer>SeeBiz Internal Ops · Product Section Preview Guide · 12 Sections · Source Code Order · April 2026</footer>
+
+<script>
+// Highlight nav pill on scroll
+const sections = document.querySelectorAll('.section-block[id]');
+const pills = document.querySelectorAll('.nav-pill');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  pills.forEach(p => {
+    p.classList.toggle('active', p.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
